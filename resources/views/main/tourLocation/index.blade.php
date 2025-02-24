@@ -85,7 +85,7 @@
         <div class="sectionBox" style="padding-top:0;background:#e9ecef;">
             <div class="container">
                 <!-- title -->
-                <h2 class="sectionBox_title">Tour {{ $item->display_name ?? null }} - Giới thiệu thêm về Tour du lịch {{ $item->display_name ?? null }}</h2>
+                <h1 class="sectionBox_title">Tour {{ $item->display_name ?? null }} - Giới thiệu thêm về Tour du lịch {{ $item->display_name ?? null }}</h1>
                 <!-- content -->
                 @if(!empty($content))
                     <div id="js_showHideFullContent_content" class="contentBox maxLine_4">
