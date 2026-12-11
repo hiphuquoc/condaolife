@@ -50,10 +50,10 @@ Mọi dự án sắp xếp `.env` và `.env.example` theo đúng **7 mục** sau
 | **1. APP & MÔI TRƯỜNG** | `[KHÁC GIỮA DEV / VPS PUBLIC]` | `APP_NAME`, `APP_ENV`, `APP_KEY`, `APP_DEBUG`, `APP_URL`, `APP_TIMEZONE`, cấu hình cache/minify HTML nếu dự án dùng. |
 | **2. DATABASE** | `[KHÁC GIỮA DEV / VPS PUBLIC]` | `DB_CONNECTION`, `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD`. |
 | **3. SESSION · CACHE · QUEUE · LOG** | `[CHUNG — ít thay đổi]` | `LOG_CHANNEL`, `LOG_LEVEL`, `SESSION_DRIVER`, `SESSION_LIFETIME`, `SESSION_SECURE_COOKIE`, `CACHE_DRIVER`/`CACHE_STORE`, `QUEUE_CONNECTION`, `FILESYSTEM_DISK`. |
-| **4. AI (OpenAI mặc định)** | `[COPY NGUYÊN LÊN SERVER PUBLIC]` | Đúng 3 dòng: `AI_ENABLED`, `AI_DEFAULT_MODEL=openai:gpt-6-luna`, `AI_OPENAI_API_KEY`. |
+| **4. AI (Dùng chung toàn hệ thống)** | `[COPY NGUYÊN LÊN SERVER PUBLIC]` | `AI_ENABLED=true`, `AI_DEFAULT_MODEL=openai:gpt-6-luna`, và toàn bộ key provider thật đồng bộ từ BaseOS (`AI_OPENAI_API_KEY`, `AI_DEEPSEEK_API_KEY`, `AI_ANTHROPIC_API_KEY`, `AI_QWEN_API_KEY`, `AI_XAI_API_KEY`, `AI_DEEPINFRA_API_KEY`, `GEMINI_API_KEY`, `GOOGLE_TRANSLATE_API_KEY`) + `4.2 Legacy AI aliases` nếu module cũ cần. |
 | **5. MAIL** | `[COPY NGUYÊN LÊN SERVER PUBLIC]` | `MAIL_MAILER`, `MAIL_HOST`, `MAIL_PORT`, `MAIL_USERNAME`, `MAIL_PASSWORD`, `MAIL_ENCRYPTION`, `MAIL_FROM_ADDRESS`, `MAIL_FROM_NAME`, (và `MAUTIC_*` / `AWS_*` SES nếu dùng). |
-| **6. BASEOS CONNECT** | `[KHÁC GIỮA DEV / VPS PUBLIC]` | `BASEOS_CONNECT_API`, `BASEOS_CONNECTION_ID`, `BASEOS_CONNECT_SECRET`, `BASEOS_CONNECT_PROTOCOL`, `BASEOS_CONNECT_MODEL` (do `php artisan baseos:connect` tự ghi). |
-| **7. TÍCH HỢP RIÊNG CỦA DỰ ÁN** | `[COPY NGUYÊN LÊN SERVER PUBLIC]` | GCS (`GCS_*`), Meilisearch (`SCOUT_*`/`MEILISEARCH_*`), PayPal, Facebook, Google Drive, Analytics, DMCA, Proxy, SEO-OS, v.v. |
+| **6. BASEOS CONNECT** | `[KHÁC GIỮA DEV / VPS PUBLIC]` | `BASEOS_CONNECT_API`, `BASEOS_CONNECTION_ID`, `BASEOS_CONNECT_SECRET`, `BASEOS_CONNECT_PROTOCOL`, `BASEOS_CONNECT_MODEL` (do `php artisan baseos:connect` tự ghi). Mục `6.2 Legacy SEO-OS v1` (`SEO_OS_*`) là tên cũ trước khi đổi sang BaseOS — có thể xóa sau khi chuyển hẳn sang `baseos/connect`. |
+| **7A–7F. TÍCH HỢP RIÊNG (tách từng cụm)** | `[COPY NGUYÊN LÊN SERVER PUBLIC]` / `[THEO DOMAIN]` | **7A** Storage & CDN (GCS / Google Drive / HTML Cache) · **7B** Meilisearch/Scout · **7C** PayPal & Facebook OAuth · **7D** Analytics / DMCA / TinyMCE *(theo domain)* · **7E** Crawl / Proxy / Cron Job · **7F** Cấu hình đặc thù của riêng dự án. |
 
 > **Quy tắc dọn rác `.env`**: Bỏ toàn bộ boilerplate không dùng (`PUSHER_*`, `VITE_PUSHER_*`, `MEMCACHED_HOST`, `AWS_*` rỗng, `AI_API_KEY`, `replace_with_*_key`, các biến trùng default trong `config/ai.php`).
 
