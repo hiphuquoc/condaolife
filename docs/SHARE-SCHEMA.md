@@ -47,4 +47,4 @@ Trong file Blade, khóa `@context` viết `@@context` để Blade không biên d
 | Điểm đến, lịch | CollectionPage |
 | Bài viết, cẩm nang | Article |
 
-Trang không còn nội dung trả 404, không chuyển về trang chủ.
+Trang không còn nội dung trả 404, không chuyển về trang chủ. URL cũ của nội dung đã gỡ cũng trả 404, không chuyển tiếp sang đường dẫn chuẩn rồi mới báo thiếu trang. Trang 404 vẫn có ảnh chia sẻ JPEG và `noindex,follow`. Ảnh một màu hoặc gần như trống không được dùng làm ảnh chia sẻ. Ảnh dự phòng chỉ lấy từ đúng site, tên miền public hoặc kho ảnh của site đó. Ảnh dự phòng bỏ qua logo mang tên thương hiệu khác. Mô tả mẫu kiểu “Viết 1 đoạn giới thiệu về bạn!” không được dùng làm mô tả chia sẻ.

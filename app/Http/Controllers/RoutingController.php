@@ -47,6 +47,9 @@ class RoutingController extends Controller {
         /* nếu sai => redirect về link đúng */
         if(!empty($checkExists->slug_full)&&$checkExists->slug_full!=$urlRequest){
             /* ko rút gọn trên 1 dòng được => lỗi */
+            if(!self::seoHasLiveContent($checkExists)){
+                return \App\Http\Controllers\ErrorController::error404();
+            }
             return Redirect::to($checkExists->slug_full, 301);
         }
         /* nếu đúng => xuất dữ liệu */
@@ -693,6 +696,16 @@ class RoutingController extends Controller {
         }else {
             return \App\Http\Controllers\ErrorController::error404();
         }
+    }
+
+    private static function seoHasLiveContent($seo): bool
+    {
+        $type = (string) ($seo->type ?? '');
+        if ($type === '' || ! \Illuminate\Support\Facades\Schema::hasTable($type) || ! \Illuminate\Support\Facades\Schema::hasColumn($type, 'seo_id')) {
+            return true;
+        }
+
+        return \Illuminate\Support\Facades\DB::table($type)->where('seo_id', $seo->id)->exists();
     }
 
     public static function buildNameCache($slugFull){
