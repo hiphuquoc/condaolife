@@ -60,7 +60,7 @@
         <div class="sectionBox backgroundSecondary">
             <div class="container">
                 <h2 class="sectionBox_title">Feedback tương tự</h2>
-                <p class="sectionBox_desc">Nhận xét của khách hàng đã từng sử dụng dịch vụ của LifeTour.</p>
+                <p class="sectionBox_desc">Nhận xét của khách hàng đã từng sử dụng dịch vụ của Condaolife.</p>
                 @include('main.home.feedback')
             </div>
         </div>

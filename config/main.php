@@ -1,9 +1,9 @@
 <?php
 
 return [
-    'name'              => 'LifeTour',
+    'name'              => 'Condaolife',
     'webname'           => 'Condaolife.com',
-    'description'       => 'Trang thông tin du lịch Côn Đảo hàng đầu ®LifeTour',
+    'description'       => 'Trang thông tin du lịch Côn Đảo hàng đầu',
     /* Thông báo validate form */
     'message_validate'  => [
         'not_empty'     => 'Không để trống trường này!',
@@ -61,7 +61,7 @@ return [
         'name'          => 'CÔNG TY CỔ PHẦN DỊCH VỤ DU LỊCH XUẤT NHẬP KHẨU CUỘC SỐNG',
         'address'       => 'H14 Quang Trung, Phường 11, Quận Gò Vấp, TPHCM',
         'hotline'       => '0912 014 151',
-        'website'       => 'https://condaofile.com',
+        'website'       => 'https://condaolife.com',
         'email'         => 'dichvucondao@gmail.com'
     ],
     'hotel_time_receive' => [

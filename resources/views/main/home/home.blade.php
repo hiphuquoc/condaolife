@@ -202,8 +202,8 @@
     <!-- START: Điểm đến nổi bật -->
     <div class="sectionBox backgroundPrimary">
         <div class="container">
-            <h2 class="sectionBox_title">Khách hàng nói về LifeTour</h2>
-            <p class="sectionBox_desc">Nhận xét của khách hàng đã từng sử dụng dịch vụ của LifeTour.</p>
+            <h2 class="sectionBox_title">Khách hàng nói về Condaolife</h2>
+            <p class="sectionBox_desc">Nhận xét của khách hàng đã từng sử dụng dịch vụ của Condaolife.</p>
             @include('main.home.feedback', ['addClass' => 'slickBoxFeedback'])
         </div>
     </div>
