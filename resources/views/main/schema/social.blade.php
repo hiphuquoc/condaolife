@@ -4,7 +4,7 @@
     $description = $data?->seo_description ?? $data?->description ?? config('schema.description');
     $url = !empty($data?->link_canonical) ? $data->link_canonical : ($data?->slug_full ?? '');
     $canonical = rtrim((string) config('app.url'), '/').'/'.ltrim((string) $url, '/');
-    $image = !empty($data?->image) ? $data->image : (config('schema.image') ?: config('main.avatar_home'));
+    $image = \App\Support\Share\ShareImage::from($data, $item ?? null);
     $share = \App\Support\Share\ShareMeta::build([
         'title' => $title,
         'description' => $description,

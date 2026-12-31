@@ -78,6 +78,9 @@ class RoutingController extends Controller {
                                             }])
                                             ->with('seo')
                                             ->first();
+                                            if (empty($item)) {
+                                                return \App\Http\Controllers\ErrorController::error404();
+                                            }
                     // /* danh sách combo */
                     // $idComboLocation    = $item->id;
                     // $combos             = Combo::select('*')
@@ -122,6 +125,9 @@ class RoutingController extends Controller {
                                                 }])
                                                 ->with('seo', 'locations', 'staffs.infoStaff', 'options.prices', 'departure', 'content', 'timetables')
                                                 ->first();
+                                                if (empty($item)) {
+                                                    return \App\Http\Controllers\ErrorController::error404();
+                                                }
                     $idTour                 = $item->id ?? 0;
                     $arrayIdTourLocation    = [];
                     foreach($item->locations as $location) $arrayIdTourLocation[]  = $location->infoLocation->id;
@@ -152,6 +158,9 @@ class RoutingController extends Controller {
                                                 }])
                                                 ->with('seo', 'district', 'ships', 'tourLocations', 'categories')
                                                 ->first();
+                                                if (empty($item)) {
+                                                    return \App\Http\Controllers\ErrorController::error404();
+                                                }
                     /* lấy blog liên quan ghép vào từng category liên kết với ship_location */
                     $i                          = 0;
                     foreach($item->categories as $category){
@@ -187,6 +196,9 @@ class RoutingController extends Controller {
                                             }])
                                             ->with('seo') /* 'ships.infoShip.location.tourLocations.infoTourLocation.seo' */
                                             ->first();
+                                            if (empty($item)) {
+                                                return \App\Http\Controllers\ErrorController::error404();
+                                            }
                     $content            = Blade::render(Storage::get(config('admin.storage.contentShipPartner').$item->seo->slug.'.blade.php'));
                     $breadcrumb         = Url::buildBreadcrumb($checkExists->slug_full);
                     $xhtml              = view('main.shipPartner.index', compact('item', 'content', 'breadcrumb'))->render();
@@ -206,6 +218,9 @@ class RoutingController extends Controller {
                                             }])
                                             ->with('seo', 'partners', 'portDeparture', 'portLocation', 'location')
                                             ->first();
+                                            if (empty($item)) {
+                                                return \App\Http\Controllers\ErrorController::error404();
+                                            }
                     /* lịch tàu & bảng giá mặc định */
                     $schedule           = Blade::render(Storage::get(config('admin.storage.contentSchedule').$item->seo->slug.'.blade.php'));
                     /* nội dung */
@@ -225,6 +240,9 @@ class RoutingController extends Controller {
                                             }])
                                             ->with('seo', 'tourLocations')
                                             ->first();
+                                            if (empty($item)) {
+                                                return \App\Http\Controllers\ErrorController::error404();
+                                            }
                     $content            = Blade::render(Storage::get(config('admin.storage.contentGuide').$item->seo->slug.'.blade.php'));
                     $breadcrumb         = Url::buildBreadcrumb($checkExists->slug_full);
                     $xhtml              = view('main.guide.index', compact('item', 'content', 'breadcrumb'))->render();
@@ -244,6 +262,9 @@ class RoutingController extends Controller {
                                             }])
                                             ->with('seo', 'serviceLocation')
                                             ->first();
+                                            if (empty($item)) {
+                                                return \App\Http\Controllers\ErrorController::error404();
+                                            }
                     $content            = Blade::render(Storage::get(config('admin.storage.contentService').$item->seo->slug.'.blade.php'));
                     $breadcrumb         = Url::buildBreadcrumb($checkExists->slug_full);
                     $xhtml              = view('main.service.index', compact('item', 'content', 'breadcrumb'))->render();
@@ -263,6 +284,9 @@ class RoutingController extends Controller {
                                             }])
                                             ->with('seo', 'services', 'tourLocations')
                                             ->first();
+                                            if (empty($item)) {
+                                                return \App\Http\Controllers\ErrorController::error404();
+                                            }
                     $content            = Blade::render(Storage::get(config('admin.storage.contentServiceLocation').$item->seo->slug.'.blade.php'));
                     $breadcrumb         = Url::buildBreadcrumb($checkExists->slug_full);
                     $xhtml              = view('main.serviceLocation.index', compact('item', 'content', 'breadcrumb'))->render();
@@ -282,6 +306,9 @@ class RoutingController extends Controller {
                                             }])
                                             ->with('seo', 'tourLocations')
                                             ->first();
+                                            if (empty($item)) {
+                                                return \App\Http\Controllers\ErrorController::error404();
+                                            }
                     $content            = Blade::render(Storage::get(config('admin.storage.contentCarrentalLocation').$item->seo->slug.'.blade.php'));
                     $breadcrumb         = Url::buildBreadcrumb($checkExists->slug_full);
                     $xhtml              = view('main.carrentalLocation.index', compact('item', 'breadcrumb', 'content'))->render();
@@ -301,6 +328,9 @@ class RoutingController extends Controller {
                                             }])
                                             ->with('seo', 'airs', 'tourLocations')
                                             ->first();
+                                            if (empty($item)) {
+                                                return \App\Http\Controllers\ErrorController::error404();
+                                            }
                     $content            = Blade::render(Storage::get(config('admin.storage.contentAirLocation').$item->seo->slug.'.blade.php'));
                     $breadcrumb         = Url::buildBreadcrumb($checkExists->slug_full);
                     $xhtml              = view('main.airLocation.index', compact('item', 'breadcrumb', 'content'))->render();
@@ -320,6 +350,9 @@ class RoutingController extends Controller {
                                             }])
                                             ->with('seo', 'airLocation')
                                             ->first();
+                                            if (empty($item)) {
+                                                return \App\Http\Controllers\ErrorController::error404();
+                                            }
                     $content            = Blade::render(Storage::get(config('admin.storage.contentAir').$item->seo->slug.'.blade.php'));
                     $breadcrumb         = Url::buildBreadcrumb($checkExists->slug_full);
                     $xhtml              = view('main.air.index', compact('item', 'breadcrumb', 'content'))->render();
@@ -339,6 +372,9 @@ class RoutingController extends Controller {
                                             }])
                                             ->with('seo', 'tourCountries', 'airLocations', 'serviceLocations', 'guides.infoGuide.seo')
                                             ->first();
+                                            if (empty($item)) {
+                                                return \App\Http\Controllers\ErrorController::error404();
+                                            }
                     $content            = Blade::render(Storage::get(config('admin.storage.contentTourContinent').$item->seo->slug.'.blade.php'));
                     $breadcrumb         = Url::buildBreadcrumb($checkExists->slug_full);
                     $xhtml              = view('main.tourContinent.index', compact('item', 'breadcrumb', 'content'))->render();
@@ -358,6 +394,9 @@ class RoutingController extends Controller {
                                             }])
                                             ->with('seo', 'tours', 'airLocations', 'serviceLocations', 'guides')
                                             ->first();
+                                            if (empty($item)) {
+                                                return \App\Http\Controllers\ErrorController::error404();
+                                            }
                     $content            = Blade::render(Storage::get(config('admin.storage.contentTourCountry').$item->seo->slug.'.blade.php'));
                     $breadcrumb         = Url::buildBreadcrumb($checkExists->slug_full);
                     $xhtml              = view('main.tourCountry.index', compact('item', 'breadcrumb', 'content'))->render();
@@ -377,6 +416,9 @@ class RoutingController extends Controller {
                                             }])
                                             ->with('seo', 'staffs.infoStaff', 'options.prices', 'departure', 'content', 'timetables')
                                             ->first();
+                                            if (empty($item)) {
+                                                return \App\Http\Controllers\ErrorController::error404();
+                                            }
                     $idTour                 = $item->id ?? 0;
                     $arrayIdTourCountry     = [];
                     foreach($item->tourCountries as $tourCountry) $arrayIdTourCountry[]  = $tourCountry->infoCountry->id;
@@ -400,6 +442,9 @@ class RoutingController extends Controller {
                                             })
                                             ->with('seo', 'tourLocations')
                                             ->first();
+                                            if (empty($item)) {
+                                                return \App\Http\Controllers\ErrorController::error404();
+                                            }
                     /* danh sách category cấp 1 */
                     $listCategoryLv1    = Category::select('*')
                                             ->whereHas('seo', function($query){
@@ -458,6 +503,9 @@ class RoutingController extends Controller {
                                             })
                                             ->with('seo')
                                             ->first();
+                                            if (empty($item)) {
+                                                return \App\Http\Controllers\ErrorController::error404();
+                                            }
                     $idParent           = $item->seo->parent ?? 0;
                     $parent             = Category::select('*')
                                             ->whereHas('seo', function($query) use($idParent){
@@ -494,6 +542,9 @@ class RoutingController extends Controller {
                                             })
                                             ->with('seo')
                                             ->first();
+                                            if (empty($item)) {
+                                                return \App\Http\Controllers\ErrorController::error404();
+                                            }
                     $content            = Blade::render(Storage::get(config('admin.storage.contentPage').$item->seo->slug.'.blade.php'));
                     $breadcrumb         = Url::buildBreadcrumb($checkExists->slug_full);
                     /* đối tác */
@@ -513,6 +564,9 @@ class RoutingController extends Controller {
                                             })
                                             ->with('seo')
                                             ->first();
+                                            if (empty($item)) {
+                                                return \App\Http\Controllers\ErrorController::error404();
+                                            }
                     $breadcrumb         = Url::buildBreadcrumb($checkExists->slug_full);
                     /* đối tác */
                     $shipPartners       = ShipPartner::select('*')
@@ -542,6 +596,9 @@ class RoutingController extends Controller {
                                             }])
                                             ->with('seo', 'combos')
                                             ->first();
+                                            if (empty($item)) {
+                                                return \App\Http\Controllers\ErrorController::error404();
+                                            }
                     $content            = Blade::render(Storage::get(config('admin.storage.contentComboLocation').$item->seo->slug.'.blade.php'));
                     $breadcrumb         = Url::buildBreadcrumb($checkExists->slug_full);
                     $xhtml              = view('main.comboLocation.index', compact('item', 'content', 'breadcrumb'))->render();
@@ -561,6 +618,9 @@ class RoutingController extends Controller {
                                                 }])
                                                 ->with('seo', 'locations', 'staffs.infoStaff', 'options.prices')
                                                 ->first();
+                                                if (empty($item)) {
+                                                    return \App\Http\Controllers\ErrorController::error404();
+                                                }
                     $idCombo                = $item->id ?? 0;
                     $arrayidComboLocation   = [];
                     foreach($item->locations as $location) $arrayidComboLocation[]  = $location->infoLocation->id;
@@ -593,6 +653,9 @@ class RoutingController extends Controller {
                                             ])->whereHas('seo', function ($query) use ($checkExists) {
                                                 $query->where('slug', $checkExists->slug);
                                             })->first();
+                                            if (empty($item)) {
+                                                return \App\Http\Controllers\ErrorController::error404();
+                                            }
                     $content            = Blade::render(Storage::get(config('admin.storage.contentHotelLocation').$item->seo->slug.'.blade.php'));
                     $breadcrumb         = Url::buildBreadcrumb($checkExists->slug_full);
                     $xhtml              = view('main.hotelLocation.index', compact('item', 'content', 'breadcrumb'))->render();
@@ -612,6 +675,9 @@ class RoutingController extends Controller {
                                             }])
                                             ->with('seo', 'comments', 'rooms')
                                             ->first();
+                                            if (empty($item)) {
+                                                return \App\Http\Controllers\ErrorController::error404();
+                                            }
                     $content            = Blade::render(Storage::get(config('admin.storage.contentHotel').$item->seo->slug.'.blade.php'));
                     $breadcrumb         = Url::buildBreadcrumb($checkExists->slug_full);
                     $xhtml              = view('main.hotel.index', compact('item', 'content', 'breadcrumb'))->render();
