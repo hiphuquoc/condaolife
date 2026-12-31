@@ -22,7 +22,7 @@
 <!-- END:: Article Schema -->
 
 <!-- STRAT:: Article Schema -->
-@include('main.schema.product', ['data' => $dataSchema, 'files' => $item->files, 'lowPrice' => '700000', 'highPrice' => '5000000'])
+@include('main.schema.product', ['data' => $dataSchema, 'files' => $item->files, 'lowPrice' => 0, 'highPrice' => 0])
 <!-- END:: Article Schema -->
 
 <!-- STRAT:: Article Schema -->
