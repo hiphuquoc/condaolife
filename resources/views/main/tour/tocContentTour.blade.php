@@ -80,9 +80,10 @@
         <div class="serviceRelatedSidebarBox_box">
             @foreach($item->locations as $location)
                 @foreach($location->infoLocation->comboLocations as $comboLocation)
+                    @continue(empty($comboLocation->infoComboLocation) || empty($comboLocation->infoComboLocation->seo))
                     <!-- combo du lịch -->
-                    <a href="/{{ $comboLocation->infoCombolocation->seo->slug_full }}" title="{{ $comboLocation->infoCombolocation->name }}" class="serviceRelatedSidebarBox_box_item">
-                        <i class="fa-solid fa-award"></i><h3>{{ $comboLocation->infoCombolocation->name }}</h3>
+                    <a href="/{{ $comboLocation->infoComboLocation->seo->slug_full }}" title="{{ $comboLocation->infoComboLocation->name }}" class="serviceRelatedSidebarBox_box_item">
+                        <i class="fa-solid fa-award"></i><h3>{{ $comboLocation->infoComboLocation->name }}</h3>
                     </a>
                 @endforeach
             @endforeach

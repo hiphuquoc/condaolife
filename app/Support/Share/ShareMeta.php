@@ -45,6 +45,7 @@ final class ShareMeta
         return match ($kind) {
             'article', 'blog' => 'article',
             'product', 'tour', 'hotel' => 'product',
+            'profile' => 'profile',
             default => 'website',
         };
     }
@@ -84,6 +85,7 @@ final class ShareMeta
     public static function plain(string $value): string
     {
         $value = html_entity_decode(strip_tags($value), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+        $value = preg_replace('/\s*®\s*Hitour\b/iu', '', $value) ?? $value;
 
         return trim(preg_replace('/\s+/u', ' ', $value) ?? '');
     }
