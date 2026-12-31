@@ -1,77 +1,155 @@
 <?php
 
 namespace App\Http\Controllers;
-// use Illuminate\Http\Request;
-// use Illuminate\Support\Facades\DB;
-use App\Models\Seo;
 
-class SitemapController extends Controller {
+use App\Services\Sitemap\SitemapStore;
+use Illuminate\Http\Request;
 
-    public static function main(){
-        $tmp        = Seo::all();
-        $arrayTable = [];
-        foreach($tmp as $item){
-            if(!empty($item->type)&&!in_array($item->type, $arrayTable)) $arrayTable[] = $item->type;
+class SitemapController extends Controller
+{
+    public static function serve($filePath)
+    {
+        $filePath = ltrim((string) $filePath, '/');
+        $store = self::store();
+
+        if ($filePath === 'sitemap.xml') {
+            if (! $store->hasLiveIndex() && config('sitemap.generate_on_miss')) {
+                self::generateOnMiss();
+                $store = self::store();
+            }
+
+            return self::xmlOrMissing($store, 'sitemap.xml');
         }
-        /* viết dữ liệu */
-        $sitemapXhtml       = '<urlset xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">';
-        foreach($arrayTable as $item){
-            $url            = env('APP_URL').'/sitemap/'.$item.'.xml';
-            $mk             = time() - rand(3600, 259200);
-            $sitemapXhtml   .= '<url>
-                                    <loc>'.$url.'</loc>
-                                    <lastmod>'.date('c', $mk).'</lastmod>
-                                    <changefreq>weekly</changefreq>
-                                    <priority>0.8</priority>
-                                </url>';
-        }
-        $sitemapXhtml       .= '</urlset>';
-        /* response */
-        return response()->make($sitemapXhtml)->header('Content-Type', 'application/xml');
-    }
 
-    public static function child($name){
-        if(!empty($name)){
-            $tmp    = Seo::select('*')
-                        ->where('type', $name)
-                        ->get();
-            if(!empty($tmp)&&$tmp->isNotEmpty()){
-                $sitemapXhtml       = '<urlset xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">';
-                foreach($tmp as $item){
-                    $sitemapXhtml   .= '<url>
-                                            <loc>'.env('APP_URL').'/'.$item->slug_full.'</loc>
-                                            <lastmod>'.date('c', strtotime($item->updated_at)).'</lastmod>
-                                            <changefreq>hourly</changefreq>
-                                            <priority>1</priority>
-                                            <image:image>
-                                                <image:loc>'.env('APP_URL').$item->image.'</image:loc>
-                                                <image:title>'.self::replaceSpecialCharactorXml($item->seo_title).'</image:title>
-                                            </image:image>
-                                        </url>';
-                }
-                $sitemapXhtml       .= '</urlset>';
-                return response()->make($sitemapXhtml)->header('Content-Type', 'application/xml');
+        if (preg_match('#^sitemap/[a-z0-9_]+\\.xml$#', $filePath)) {
+            $live = $store->readLive($filePath);
+            if ($live !== null && $live !== '') {
+                return self::xml($live);
             }
         }
-        /* return 404 */
-        return \App\Http\Controllers\ErrorController::error404();
-    }
 
-    public static function replaceSpecialCharactorXml($str){
-        $output         = null;
-        if(!empty($str)){
-            $dataEscape = [
-                '&' => '&amp;',
-                '<' => '&lt;',
-                '>' => '&gt;',
-                '"' => '&quot;',
-                "'" => '&apos;'
-            ];
-            $output     = $str;
-            foreach($dataEscape as $key => $value){
-                $output = preg_replace('#'.$key.'#imsU', $value, $output);
+        $legacy = self::legacyRelative($filePath);
+        if ($legacy !== null) {
+            $old = $store->readLive($legacy);
+            if ($old !== null && $old !== '' && ! $store->hasLiveIndex()) {
+                return self::xml($old);
+            }
+            if ($store->readLive($legacy) !== null && ! self::isNewLeaf($filePath)) {
+                return self::xml($store->readLive($legacy));
+            }
+            if ($store->hasLiveIndex() && self::manifestIsFlat($store)) {
+                return redirect('/sitemap.xml', 301);
+            }
+            if ($old !== null && $old !== '') {
+                return self::xml($old);
             }
         }
-        return $output;
+
+        abort(404);
+    }
+
+    public static function legacy(Request $request, $language = null, $type = null)
+    {
+        $path = 'sitemap';
+        if (is_string($language) && $language !== '') {
+            $path .= '/'.$language;
+        }
+        if (is_string($type) && $type !== '') {
+            $path .= '/'.$type;
+        }
+
+        return self::serve($path.'.xml');
+    }
+
+    private static function generateOnMiss()
+    {
+        $lockPath = storage_path('app/sitemaps/.generate.lock');
+        if (! is_dir(dirname($lockPath))) {
+            mkdir(dirname($lockPath), 0775, true);
+        }
+        $lock = fopen($lockPath, 'c');
+        if ($lock === false || ! flock($lock, LOCK_EX | LOCK_NB)) {
+            return;
+        }
+        try {
+            if (self::usesRelationTables()) {
+                (new \App\Services\Sitemap\TableSitemapGenerator())->generate();
+            } else {
+                (new \App\Services\Sitemap\SeoSitemapGenerator((bool) config('sitemap.default_locale_only', false)))->generate();
+            }
+        } catch (\Throwable $e) {
+            report($e);
+        } finally {
+            flock($lock, LOCK_UN);
+            fclose($lock);
+        }
+    }
+
+    private static function usesRelationTables()
+    {
+        $config = config('tablemysql');
+        if (! is_array($config) || $config === []) {
+            return false;
+        }
+        foreach ($config as $row) {
+            $relation = is_array($row) ? (string) ($row['seo_relation'] ?? '') : '';
+            if ($relation !== '' && \Illuminate\Support\Facades\Schema::hasTable($relation)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    private static function store()
+    {
+        return new SitemapStore(
+            storage_path('app/sitemaps'),
+            (int) config('sitemap.max_urls', 10000)
+        );
+    }
+
+    private static function xmlOrMissing(SitemapStore $store, $relative)
+    {
+        $contents = $store->readLive($relative);
+        if ($contents === null || $contents === '') {
+            abort(404);
+        }
+
+        return self::xml($contents);
+    }
+
+    private static function xml($contents)
+    {
+        return response($contents, 200, [
+            'Content-Type' => 'application/xml; charset=UTF-8',
+            'Cache-Control' => 'public, max-age=3600',
+            'X-Robots-Tag' => 'noindex, follow',
+        ]);
+    }
+
+    private static function legacyRelative($filePath)
+    {
+        if (preg_match('#^sitemap/(?:[a-z]{2}/)?[a-z0-9_]+(?:-index)?(?:-\\d+)?\\.xml$#', $filePath)) {
+            return $filePath;
+        }
+
+        return null;
+    }
+
+    private static function isNewLeaf($filePath)
+    {
+        return (bool) preg_match('#^sitemap/[a-z0-9_]+\\.xml$#', $filePath);
+    }
+
+    private static function manifestIsFlat(SitemapStore $store)
+    {
+        $raw = $store->readLive('manifest.json');
+        if ($raw === null || $raw === '') {
+            return false;
+        }
+        $manifest = json_decode($raw, true);
+
+        return is_array($manifest) && ! empty($manifest['files']);
     }
 }
