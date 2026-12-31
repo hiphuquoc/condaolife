@@ -14,7 +14,8 @@
             @php
                 $arrayBrandShip         = [];
                 foreach($ship->prices as $price){
-                    if(!in_array($price->partner->name, $arrayBrandShip)) $arrayBrandShip[] = $price->partner->name;
+                    $partnerName = $price->partner->name ?? null;
+                    if(!empty($partnerName) && !in_array($partnerName, $arrayBrandShip)) $arrayBrandShip[] = $partnerName;
                 }
             @endphp
             @if(!empty($ship->prices[0]->price_adult))
@@ -146,7 +147,7 @@
                         </div>
                     </div>
                     <div class="shipGrid_item_btn">
-                        <a href="{{ route('main.shipBooking.form', ['ship_port_departure_id' => $ship->portDeparture->id, 'ship_port_location_id' => $ship->portLocation->id]) }}" title="Đặt vé tàu {{ $ship->name ?? $ship->seo->title ?? null }}" style="border-radius:0 0 0 10px;">
+                        <a href="{{ route('main.shipBooking.form', ['ship_port_departure_id' => $ship->portDeparture->id ?? $ship->ship_port_departure_id ?? 0, 'ship_port_location_id' => $ship->portLocation->id ?? $ship->ship_port_location_id ?? 0]) }}" title="Đặt vé tàu {{ $ship->name ?? $ship->seo->title ?? null }}" style="border-radius:0 0 0 10px;">
                             <i class="far fa-edit"></i>Đặt vé
                         </a>
                         <a href="/{{ $ship->seo->slug_full ?? null }}" title="Xem chi tiết tàu cao tốc {{ $ship->name ?? $ship->seo->title ?? null }}" style="border-radius:0 0 10px 0;">

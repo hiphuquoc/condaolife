@@ -61,6 +61,9 @@ class SeoSitemapGenerator
             $groups['pages'] = $static;
         }
         foreach ($types as $type) {
+            if (! $this->allowsPublicType((string) $type)) {
+                continue;
+            }
             $groups[(string) $type] = $this->seoUrls((string) $type);
         }
 
@@ -132,6 +135,9 @@ class SeoSitemapGenerator
                 ->orderBy('s.type')
                 ->pluck('s.type');
             foreach ($types as $type) {
+                if (! $this->allowsPublicType((string) $type)) {
+                    continue;
+                }
                 $groups[$type.'_'.$code] = $this->translationUrls((int) $language->id, (string) $type, $code, $isDefault);
             }
         }
@@ -197,6 +203,16 @@ class SeoSitemapGenerator
         return $urls;
     }
 
+
+    private function allowsPublicType($type)
+    {
+        $allowed = config('sitemap.public_types', []);
+        if (! is_array($allowed) || $allowed === []) {
+            return true;
+        }
+
+        return in_array((string) $type, $allowed, true);
+    }
 
     private function liveSeoIds($type, $seoIds)
     {

@@ -17,6 +17,7 @@
         <p>Bên dưới là các <strong>hãng tàu cao tốc {{ $keyWord ?? 'tàu cao tốc' }}</strong> tốt nhất với đầy đủ thông tin để Quý khách có thể cân nhắc cho chuyến đi của mình.</p>
         <div class="shipPartnerBox">
             @foreach($item->partners as $partner)
+                @continue(empty($partner->infoPartner))
                 <div class="shipPartnerBox_item">
                     <a href="/{{ $partner->infoPartner->seo->slug_full ?? null }}" title="{{ $partner->infoPartner->name ?? $partner->infoPartner->seo->title ?? $partner->infoPartner->seo->seo_title ?? null }}" class="shipPartnerBox_item_image">
                         <img src="{{ config('main.svg.loading_main') }}" data-src="{{ $partner->infoPartner->company_logo ?? config('admin.images.default_750x460') }}" alt="{{ $partner->infoPartner->name ?? $partner->infoPartner->seo->title ?? $partner->infoPartner->seo->seo_title ?? null }}" title="{{ $partner->infoPartner->name ?? $partner->infoPartner->seo->title ?? $partner->infoPartner->seo->seo_title ?? null }}" />

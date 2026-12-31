@@ -35,7 +35,7 @@ Trong file Blade, khóa `@context` viết `@@context` để Blade không biên d
 3. Đọc JSON-LD và đối chiếu loại schema với loại trang.
 4. Chạy `php artisan test --filter=Share`.
 
-Ảnh chia sẻ lấy theo thứ tự: ảnh SEO, ảnh của nội dung (`file_cloud`, ảnh sản phẩm, ảnh bìa, ảnh thư viện), rồi ảnh mặc định của site. Ảnh chỉ được chọn khi đọc được trên đĩa, trên tên miền public, hoặc trên kho ảnh đã cho phép. Đường dẫn thư viện dạng tên file được ghép với địa chỉ kho ảnh của site. Trang không còn nội dung thì trả 404. Sitemap chỉ giữ URL còn bản ghi nội dung.
+Ảnh chia sẻ lấy theo thứ tự: ảnh SEO, ảnh của nội dung (`file_cloud`, ảnh sản phẩm, ảnh bìa, ảnh thư viện), rồi ảnh mặc định của site. Ảnh chỉ được chọn khi đọc được trên đĩa, trên tên miền public, hoặc trên kho ảnh đã cho phép. Đường dẫn thư viện dạng tên file được ghép với địa chỉ kho ảnh của site. Trang không còn nội dung thì trả 404. Sitemap chỉ giữ URL còn bản ghi nội dung và chỉ loại trang công khai. Loại giá vé, lịch khởi hành và đối tác không có trang public thì không đưa vào sitemap.
 
 ## Loại trang của site này
 
@@ -47,4 +47,4 @@ Trong file Blade, khóa `@context` viết `@@context` để Blade không biên d
 | Điểm đến, lịch | CollectionPage |
 | Bài viết, cẩm nang | Article |
 
-Trang không còn nội dung trả 404, không chuyển về trang chủ. URL cũ của nội dung đã gỡ cũng trả 404, không chuyển tiếp sang đường dẫn chuẩn rồi mới báo thiếu trang. Trang 404 vẫn có ảnh chia sẻ JPEG và `noindex,follow`. Ảnh một màu hoặc gần như trống không được dùng làm ảnh chia sẻ. Ảnh dự phòng chỉ lấy từ đúng site, tên miền public hoặc kho ảnh của site đó. Ảnh dự phòng bỏ qua logo mang tên thương hiệu khác. Ảnh dự phòng chỉ nhận logo hoặc banner có tên của đúng site. Logo schema phải là logo đọc được của đúng site. Logo mẫu của site khác, logo đối tác và apple-touch-icon không được dùng. Mô tả mẫu kiểu “Viết 1 đoạn giới thiệu về bạn!” không được dùng làm mô tả chia sẻ. Khi tên thương hiệu khác tên miền, mô tả chia sẻ dùng tên thương hiệu thay cho tên miền.
+Trang tàu vẫn mở được khi thiếu chuyên mục, hãng tàu hoặc cảng. Trang không còn nội dung trả 404, không chuyển về trang chủ. URL cũ của nội dung đã gỡ cũng trả 404, không chuyển tiếp sang đường dẫn chuẩn rồi mới báo thiếu trang. Trang 404 vẫn có ảnh chia sẻ JPEG và `noindex,follow`. Ảnh một màu hoặc gần như trống không được dùng làm ảnh chia sẻ. Ảnh dự phòng chỉ lấy từ đúng site, tên miền public hoặc kho ảnh của site đó. Ảnh dự phòng bỏ qua logo mang tên thương hiệu khác. Ảnh dự phòng chỉ nhận logo hoặc banner có tên của đúng site. Logo schema phải là logo đọc được của đúng site. Logo mẫu của site khác, logo đối tác và apple-touch-icon không được dùng. Mô tả mẫu kiểu “Viết 1 đoạn giới thiệu về bạn!” không được dùng làm mô tả chia sẻ. Khi tên thương hiệu khác tên miền, mô tả chia sẻ dùng tên thương hiệu thay cho tên miền.

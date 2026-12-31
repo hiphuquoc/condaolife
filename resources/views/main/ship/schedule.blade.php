@@ -26,7 +26,7 @@
                             <tr>
                                 <td>
                                     <div>
-                                        <h3 class="highLight">{{ $price->partner->name }}</h3>
+                                        <h3 class="highLight">{{ $price->partner->name ?? null }}</h3>
                                     </div>
                                     <div>
                                         Ngày áp dụng:<br/>

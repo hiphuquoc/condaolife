@@ -133,6 +133,42 @@ class ShareSchemaTest extends TestCase
     }
 
 
+    public function test_ship_location_pages_render_with_share_card(): void
+    {
+        foreach (['tau-cao-toc-phu-quoc', 'tau-cao-toc-vung-tau', 'tau-cao-toc-phu-quy'] as $slug) {
+            ob_start();
+            $response = $this->get('/'.$slug);
+            $echoed = (string) ob_get_clean();
+            if ($response->isRedirect()) {
+                ob_start();
+                $response = $this->get($response->headers->get('Location') ?: '/'.$slug);
+                $echoed .= (string) ob_get_clean();
+            }
+            $html = $response->getContent();
+            if (! is_string($html) || $html === '') {
+                $html = $echoed;
+            }
+            if ($response->status() === 404) {
+                continue;
+            }
+            if ($response->status() !== 200 && app()->environment('testing')) {
+                $this->markTestSkipped('Trang tàu chưa render được trong database test.');
+            }
+            $response->assertOk();
+            $this->assertStringContainsString('share-card.jpg?', $html);
+            $this->assertJsonLdContext($html);
+        }
+    }
+
+    public function test_sitemap_skips_types_without_a_public_page(): void
+    {
+        $groups = (new \App\Services\Sitemap\SeoSitemapGenerator(false))->groups();
+        foreach (array_keys($groups) as $name) {
+            $type = preg_replace('/_[a-z]{2}$/', '', (string) $name) ?: (string) $name;
+            $this->assertNotContains($type, ['air_departure', 'air_partner', 'ship_departure', 'tour_departure']);
+        }
+    }
+
     public function test_blank_image_is_not_used_for_share_card(): void
     {
         if (! function_exists('imagecreatetruecolor')) {

@@ -11,4 +11,30 @@ return [
     'generate_on_miss' => (bool) env('SITEMAP_GENERATE_ON_MISS', true),
 
     'static_paths' => ['/'],
+
+    // Chỉ loại trang RoutingController render được. Loại giá và lịch nội bộ không có trang public.
+    'public_types' => [
+        'tour_location',
+        'tour_info',
+        'tour_continent',
+        'tour_country',
+        'tour_info_foreign',
+        'ship_location',
+        'ship_partner',
+        'ship_info',
+        'guide_info',
+        'service_info',
+        'service_location',
+        'carrental_location',
+        'air_location',
+        'air_info',
+        'combo_location',
+        'combo_info',
+        'hotel_location',
+        'hotel_info',
+        'category_info',
+        'blog_info',
+        'page_info',
+        'feedback_info',
+    ],
 ];

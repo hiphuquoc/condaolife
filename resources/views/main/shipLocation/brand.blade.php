@@ -20,10 +20,13 @@
                 $dataPartnerUnique  = [];
                 foreach($item->ships as $ship){
                     foreach($ship->partners as $partner) {
+                        if(empty($partner->infoPartner) || empty($partner->infoPartner->id)) {
+                            continue;
+                        }
                         if(!in_array($partner->infoPartner->id, $dataPartnerUnique)) {
                             $dataPartnerUnique[$partner->infoPartner->id]                       = $partner->infoPartner->toArray();
-                            $dataPartnerUnique[$partner->infoPartner->id]['seo_description']    = $partner->infoPartner->seo->seo_description;
-                            $dataPartnerUnique[$partner->infoPartner->id]['slug_full']          = $partner->infoPartner->seo->slug_full;
+                            $dataPartnerUnique[$partner->infoPartner->id]['seo_description']    = $partner->infoPartner->seo->seo_description ?? null;
+                            $dataPartnerUnique[$partner->infoPartner->id]['slug_full']          = $partner->infoPartner->seo->slug_full ?? null;
                         }
                     }
                 }
