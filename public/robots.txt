@@ -1,2 +1,4 @@
 User-agent: *
 Disallow:
+
+Sitemap: https://condaolife.com/sitemap.xml

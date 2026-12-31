@@ -574,6 +574,7 @@ Route::get('/checkOnpageAll', [HomeController::class, 'checkOnpageAll'])->name('
 /* ===== SITEMAP ===== */
 Route::get('sitemap.xml', fn () => SitemapController::serve('sitemap.xml'))->name('sitemap.main');
 Route::get('sitemap/{type}.xml', fn ($type) => SitemapController::serve("sitemap/{$type}.xml"))->where('type', '[a-zA-Z0-9_-]+')->name('sitemap.child');
+Route::get('sitemap/{language}/{type}.xml', fn ($language, $type) => SitemapController::legacy(request(), $language, $type))->where('language', '[a-z]{2}')->where('type', '[a-zA-Z0-9_-]+')->name('sitemap.childForLanguage');
 /* ===== SHIP BOOKING ===== */
 Route::prefix('shipBooking')->group(function(){
     Route::get('/form', [ShipBookingController::class, 'form'])->name('main.shipBooking.form');
